@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARCADE | KIKS'S ADVENTURE</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- CRT Monitor Effect Overlay -->
+    <div class="crt-overlay"></div>
+    <div class="glitch-overlay"></div>
+
+    <!-- Starfield Canvas Background -->
+    <canvas id="star-canvas"></canvas>
+
+    <!-- Splash Screen Sequence: Attract Mode -->
+    <div id="splash-screen">
+        <div class="arcade-layout">
+            <!-- Header: Scores -->
+            <div class="score-header">
+                <div>1UP<br><span class="red-text">999990</span></div>
+                <div>HIGH SCORE<br><span class="yellow-text">999990</span></div>
+                <div>CREDIT <span class="cyan-text" id="credit-count">0</span></div>
+            </div>
+
+            <!-- Center: Title and Insert Coin -->
+            <div class="title-screen">
+                <h1 class="game-title">
+                    <span class="red-text">K</span><span class="yellow-text">I</span><span
+                        class="green-text">K</span><span class="cyan-text">S</span><span
+                        class="magenta-text">'</span><span class="blue-text">S</span><br>
+                    ADVENTURE
+                </h1>
+
+                <div class="insert-coin-container">
+                    <h2 id="insert-coin-text" class="blink">INSERT COIN</h2>
+                    <button id="start-btn" class="start-btn hidden">PRESS START</button>
+                </div>
+            </div>
+
+            <!-- Bottom: High Scores -->
+            <div class="high-scores">
+                <h3>* TOP PLAYERS *</h3>
+                <div class="score-list">
+                    <div class="score-row"><span class="red-text">1ST</span><span>999990</span><span
+                            class="yellow-text">KIKS</span></div>
+                    <div class="score-row"><span class="blue-text">2ND</span><span>850000</span><span>AXCEL</span></div>
+                    <div class="score-row"><span class="green-text">3RD</span><span>720000</span><span>RONEL</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application: Stages -->
+    <div id="main-content" class="hidden">
+
+        <!-- Stage Progress Map (Sidebar) -->
+        <div class="stage-map-sidebar">
+            <div class="map-track"></div>
+            <div class="map-nodes">
+                <a href="#about" class="map-node active" data-stage="1">1</a>
+                <a href="#experience" class="map-node" data-stage="2">2</a>
+                <a href="#skills" class="map-node" data-stage="3">3</a>
+                <a href="#hobbies" class="map-node" data-stage="4">4</a>
+                <a href="#movies" class="map-node" data-stage="5">5</a>
+                <a href="#achievements" class="map-node" data-stage="6">6</a>
+                <a href="#contact" class="map-node" data-stage="7">7</a>
+            </div>
+            <div class="map-player-icon">🚀</div>
+        </div>
+
+        <!-- Audio Placeholder -->
+        <audio id="bg-music" loop>
+            <source src="asteriodsaudio.mp3" type="audio/mpeg">
+        </audio>
+
+        <header class="arcade-top-nav">
+            <div class="nav-logo">
+                <span class="red-text">KIKS</span> <span class="yellow-text">ARCADE</span>
+            </div>
+            <nav class="nav-links">
+                <ul>
+                    <li><a href="#about">ABOUT</a></li>
+                    <li><a href="#experience">EXPERIENCE</a></li>
+                    <li><a href="#skills">SKILLS</a></li>
+                    <li><a href="#hobbies">HOBBIES</a></li>
+                    <li><a href="#movies">MOVIES</a></li>
+                    <li><a href="#achievements">AWARDS</a></li>
+                    <li><a href="#contact">CONTACTS</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main class="game-board">
+            <!-- STAGE 1: About -->
+            <section id="about" class="game-stage">
+                <div class="stage-title">STAGE 1: PLAYER INFO</div>
+                <div class="stage-content row-layout">
+                    <div class="pixel-portrait">
+                        <!-- PALITAN ANG "pic ni kiks.jpg" NG PANGALAN NG PICTURE MO -->
+                        <img src="pic ni kiks.jpg" alt="Player 1">
+                        <div class="portrait-border"></div>
+                    </div>
+
+                    <!-- Personal Info Grid (Moved beside picture) -->
+                    <div class="info-grid">
+                        <div class="info-box">
+                            <span class="label yellow-text">FULL NAME</span>
+                            <span class="value">JAN TOBBY JARODA</span>
+                        </div>
+                        <div class="info-box">
+                            <span class="label yellow-text">AGE</span>
+                            <span class="value">22</span>
+                        </div>
+                        <div class="info-box">
+                            <span class="label yellow-text">HEIGHT</span>
+                            <span class="value">5'7"</span>
+                        </div>
+                        <div class="info-box">
+                            <span class="label yellow-text">WEIGHT</span>
+                            <span class="value">85KG</span>
+                        </div>
+                        <div class="info-box">
+                            <span class="label yellow-text">NATIONALITY</span>
+                            <span class="value">FILIPINO</span>
+                        </div>
+                        <div class="info-box">
+                            <span class="label yellow-text">LOCATION</span>
+                            <span class="value">BACOOR, CAVITE, PH</span>
+                        </div>
+                    </div>
+
+                    <div class="dialogue-box">
+                        <div class="player-stats-card">
+                            <p class="yellow-text"> CALLSIGN: KIKS JARODA</p>
+                            <p class="green-text"> CLASS: DEVELOPER</p>
+                            <p class="cyan-text"> PLANET: BACOOR EARTH </p>
+                            <div class="score-hud-bio">
+                                <span class="red-text">HIGH SCORE:</span>
+                                <span id="player-score" class="white-text">000000</span>
+                            </div>
+                        </div>
+                        <br>
+                        <p>> I AM A MOTIVATED DEVELOPER READY TO DEFEAT BUGS AND BUILD SYSTEMS. PRESSING START ON EVERY
+                            NEW CHALLENGE!</p>
+                        <br>
+                        <p class="red-text">> MASTERY: JACK OF ALL TRADES</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STAGE 2: Experience -->
+            <section id="experience" class="game-stage">
+                <div class="stage-title">STAGE 2: POWER LEVELS</div>
+                <div class="stage-content">
+                    <div class="health-bar-row">
+                        <div class="hb-label">PHP</div>
+                        <div class="hb-container">
+                            <div class="hb-fill" style="width: 85%; background-color: #0000FF;"></div>
+                        </div>
+                        <div class="hb-value">LVL85</div>
+                    </div>
+                    <div class="health-bar-row">
+                        <div class="hb-label">JAVA</div>
+                        <div class="hb-container">
+                            <div class="hb-fill" style="width: 70%; background-color: #FF0000;"></div>
+                        </div>
+                        <div class="hb-value">LVL70</div>
+                    </div>
+                    <div class="health-bar-row">
+                        <div class="hb-label">HTML</div>
+                        <div class="hb-container">
+                            <div class="hb-fill" style="width: 95%; background-color: #FFFF00;"></div>
+                        </div>
+                        <div class="hb-value">LVL95</div>
+                    </div>
+                    <div class="health-bar-row">
+                        <div class="hb-label">JS</div>
+                        <div class="hb-container">
+                            <div class="hb-fill" style="width: 80%; background-color: #00FF00;"></div>
+                        </div>
+                        <div class="hb-value">LVL80</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STAGE 3: Skills -->
+            <section id="skills" class="game-stage">
+                <div class="stage-title">STAGE 3: INVENTORY</div>
+                <div class="stage-content inventory-grid">
+                    <div class="inv-slot">
+                        <div class="inv-icon">⚔️</div>
+                        <div class="inv-name">FRONTEND</div>
+                    </div>
+                    <div class="inv-slot">
+                        <div class="inv-icon">🛡️</div>
+                        <div class="inv-name">BACKEND</div>
+                    </div>
+                    <div class="inv-slot">
+                        <div class="inv-icon">🧪</div>
+                        <div class="inv-name">DATABASE</div>
+                    </div>
+                    <div class="inv-slot">
+                        <div class="inv-icon">🗺️</div>
+                        <div class="inv-name">GIT</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STAGE 4: Hobbies -->
+            <section id="hobbies" class="game-stage">
+                <div class="stage-title cyan-text">STAGE 4: SIDE QUESTS</div>
+                <div class="stage-content hobbies-grid">
+
+                    <div class="hobby-card">
+                        <div class="hobby-icon">🏃</div>
+                        <div class="hobby-name">RUNNING</div>
+                        <div class="hobby-desc">DAILY GRIND. EVERY KM COUNTS.</div>
+                    </div>
+
+                    <div class="hobby-card">
+                        <div class="hobby-icon">💻</div>
+                        <div class="hobby-name">CODING</div>
+                        <div class="hobby-desc">TURNING COFFEE INTO CODE.</div>
+                    </div>
+
+                    <div class="hobby-card">
+                        <div class="hobby-icon">🚴</div>
+                        <div class="hobby-name">CYCLING</div>
+                        <div class="hobby-desc">TWO WHEELS. FULL SPEED.</div>
+                    </div>
+
+                    <div class="hobby-card">
+                        <div class="hobby-icon">🏀</div>
+                        <div class="hobby-name">BASKETBALL</div>
+                        <div class="hobby-desc">SHOOT YOUR SHOT. ALWAYS.</div>
+                    </div>
+
+                    <div class="hobby-card">
+                        <div class="hobby-icon">🎸</div>
+                        <div class="hobby-name">INSTRUMENTS</div>
+                        <div class="hobby-desc">STRINGS, KEYS & BEATS.</div>
+                    </div>
+
+                    <div class="hobby-card">
+                        <div class="hobby-icon">🎬</div>
+                        <div class="hobby-name">WATCHING</div>
+                        <div class="hobby-desc">MOVIES, SERIES & MORE.</div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- STAGE 5: Movies -->
+            <section id="movies" class="game-stage">
+                <div class="stage-title magenta-text">STAGE 5: FILM ARCHIVES</div>
+                <p class="movies-subtitle">[ MOVIES YOU MUST WATCH ]</p>
+                <div class="stage-content movies-grid">
+
+                    <div class="movie-card">
+                        <div class="movie-poster">
+                            <!-- ADD YOUR IMAGE: <img src="karate-kid.jpg" alt="Karate Kid"> -->
+                            <img src="karatekid.jpg" alt="Karate Kid" class="movie-img"
+                                onerror="this.style.display='none'">
+                            <div class="movie-placeholder"></div>
+                        </div>
+                        <div class="movie-title">KARATE KID</div>
+                        <div class="movie-rating"><span class="yellow-text">★★★★★</span></div>
+                    </div>
+
+                    <div class="movie-card">
+                        <div class="movie-poster">
+                            <!-- ADD YOUR IMAGE: <img src="enders-game.jpg" alt="Enders Game"> -->
+                            <img src="endersgame.jpg" alt="Enders Game" class="movie-img"
+                                onerror="this.style.display='none'">
+                            <div class="movie-placeholder"></div>
+                        </div>
+                        <div class="movie-title">ENDER'S GAME</div>
+                        <div class="movie-rating"><span class="yellow-text">★★★★★</span></div>
+                    </div>
+
+                    <div class="movie-card">
+                        <div class="movie-poster">
+                            <!-- ADD YOUR IMAGE: <img src="ready-player-one.jpg" alt="Ready Player One"> -->
+                            <img src="rpo.jpg" alt="Ready Player One" class="movie-img"
+                                onerror="this.style.display='none'">
+                            <div class="movie-placeholder"></div>
+                        </div>
+                        <div class="movie-title">READY PLAYER ONE</div>
+                        <div class="movie-rating"><span class="yellow-text">★★★★★</span></div>
+                    </div>
+
+                    <div class="movie-card">
+                        <div class="movie-poster">
+                            <!-- ADD YOUR IMAGE: <img src="kingsman.jpg" alt="Kingsman"> -->
+                            <img src="km.jpg" alt="Kingsman" class="movie-img" onerror="this.style.display='none'">
+                            <div class="movie-placeholder"></div>
+                        </div>
+                        <div class="movie-title">KINGSMAN</div>
+                        <div class="movie-rating"><span class="yellow-text">★★★★★</span></div>
+                    </div>
+
+                    <div class="movie-card">
+                        <div class="movie-poster">
+                            <!-- ADD YOUR IMAGE: <img src="f1.jpg" alt="F1"> -->
+                            <img src="f1.jpg" alt="F1" class="movie-img" onerror="this.style.display='none'">
+                            <div class="movie-placeholder"></div>
+                        </div>
+                        <div class="movie-title">F1</div>
+                        <div class="movie-rating"><span class="yellow-text">★★★★★</span></div>
+                    </div>
+
+                    <div class="movie-card movie-more">
+                        <div class="movie-poster">
+                            <div class="movie-placeholder">🎞️</div>
+                        </div>
+                        <div class="movie-title cyan-text">& MANY MORE...</div>
+                        <div class="movie-rating"><span class="green-text">LOADING...</span></div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- STAGE 6: Achievements -->
+            <section id="achievements" class="game-stage">
+                <div class="stage-title green-text">STAGE 6: HALL OF FAME</div>
+                <div class="stage-content trophies-grid">
+                    <div class="trophy-case">
+                        <div class="trophy-icon">🏆</div>
+                        <div class="trophy-name">WEB MASTER</div>
+                        <div class="trophy-desc">BUILT A FULL ARCADE PORTFOLIO</div>
+                    </div>
+                    <div class="trophy-case">
+                        <div class="trophy-icon">🥇</div>
+                        <div class="trophy-name">PIXEL PERFECT</div>
+                        <div class="trophy-desc">DESIGNED 8-BIT UI ASSETS</div>
+                    </div>
+                    <div class="trophy-case">
+                        <div class="trophy-icon">🛡️</div>
+                        <div class="trophy-name">BUG SLAYER</div>
+                        <div class="trophy-desc">DEFEATED 1000+ SYNTAX ERRORS</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STAGE 7: Contact -->
+            <section id="contact" class="game-stage text-center">
+                <div class="stage-title red-text">STAGE 7: GAME OVER?</div>
+                <div class="stage-content">
+                    <h2 class="countdown">CONTINUE? <span id="countdown-timer">30</span></h2>
+
+                    <p class="insert-coin-prompt blink">>> Jarodajhontobby@gmail.com << </p>
+
+                            <div class="action-buttons">
+                                <a href="https://www.facebook.com/kiks025" class="action-btn">FACEBOOK</a>
+                                <a href="https://github.com/Kiks2502" class="action-btn">GITHUB</a>
+                                <a href="https://www.instagram.com/kiks.dnd" class="action-btn">INSTAGRAM</a>
+                                <a href="https://www.tiktok.com/@kixxswto" class="action-btn">TIKTOK</a>
+                            </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="arcade-footer">
+            <p>CREDITS: 1</p>
+            <p>© 2026 KIKS CORP LTD.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

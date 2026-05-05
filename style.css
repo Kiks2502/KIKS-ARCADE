@@ -1,0 +1,814 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+:root {
+    --bg-color: #000000;
+    --red: #FF0000;
+    --yellow: #FFFF00;
+    --green: #00FF00;
+    --cyan: #00FFFF;
+    --blue: #0000FF;
+    --magenta: #FF00FF;
+    --white: #FFFFFF;
+    --gray: #888888;
+    --font-arcade: 'Press Start 2P', monospace;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--white);
+    font-family: var(--font-arcade);
+    line-height: 1.6;
+    overflow-x: hidden;
+    /* Simulate CRT screen pixels slightly */
+    image-rendering: pixelated;
+}
+
+/* Helper Text Colors */
+.red-text { color: var(--red); }
+.yellow-text { color: var(--yellow); }
+.green-text { color: var(--green); }
+.cyan-text { color: var(--cyan); }
+.blue-text { color: var(--blue); }
+.magenta-text { color: var(--magenta); }
+
+.blink { animation: blinkText 1s infinite; }
+@keyframes blinkText {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+}
+
+.blink-fast { animation: blinkText 0.2s infinite; }
+
+/* Starfield Canvas */
+#star-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+}
+
+/* --- SPLASH SCREEN: ATTRACT MODE --- */
+#splash-screen {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background-color: rgba(0, 0, 0, 0.9);
+    z-index: 2000000; /* Priority Max */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.5s ease-out;
+}
+
+.arcade-layout {
+    width: 95%;
+    max-width: none;
+    height: 95%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+}
+
+.score-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1rem;
+    line-height: 2;
+}
+
+.title-screen {
+    margin: 40px 0;
+}
+
+.game-title {
+    font-size: 3rem;
+    line-height: 1.5;
+    text-shadow: 4px 4px 0px var(--blue);
+    margin-bottom: 50px;
+}
+
+.insert-coin-container {
+    height: 100px;
+}
+
+.insert-coin-container h2 {
+    color: var(--white);
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.start-btn {
+    background: transparent;
+    border: 4px dashed var(--yellow);
+    color: var(--yellow);
+    font-family: var(--font-arcade);
+    font-size: 1.5rem;
+    padding: 20px;
+    cursor: pointer;
+    background-color: #000;
+}
+.start-btn:hover {
+    background-color: var(--yellow);
+    color: var(--bg-color);
+}
+
+.high-scores {
+    font-size: 1rem;
+    color: var(--cyan);
+}
+
+.high-scores h3 {
+    margin-bottom: 20px;
+}
+
+.score-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 60%;
+    margin: 0 auto;
+}
+
+.score-row {
+    display: flex;
+    justify-content: space-between;
+    color: var(--white);
+}
+
+.header-exp-hud {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-left: 25px;
+    padding-left: 20px;
+    border-left: 2px solid #333;
+    font-size: 0.8rem;
+}
+.exp-bar-header {
+    width: 120px;
+    height: 12px;
+    border: 2px solid var(--cyan);
+    background: #111;
+    position: relative;
+    overflow: hidden;
+}
+.exp-bar-fill-header {
+    height: 100%;
+    background: var(--cyan);
+    box-shadow: 0 0 15px var(--cyan);
+    transition: width 0.3s ease;
+}
+
+.hidden { display: none !important; }
+
+/* --- MAIN CONTENT: STAGES --- */
+#main-content {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 20px 5%;
+    position: relative;
+    z-index: 5;
+}
+
+/* Header & Nav */
+.arcade-top-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: rgba(0, 0, 0, 0.95);
+    border-bottom: 4px solid #333;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.arcade-footer {
+    background: rgba(0, 0, 0, 0.9);
+    border-top: 4px solid #333;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 50px;
+}
+
+.score-hud-bio {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+    padding-top: 10px;
+    border-top: 2px dashed var(--dark-gray);
+    font-family: var(--font-arcade);
+    font-size: 1rem;
+}
+
+#player-score {
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px var(--white);
+}
+
+.nav-logo {
+    font-size: 1.5rem;
+    text-shadow: 2px 2px 0px var(--blue);
+}
+
+.nav-links ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 0.8rem;
+    transition: 0.2s;
+}
+
+.nav-links a:hover {
+    color: var(--yellow);
+    text-shadow: 2px 2px 0px var(--red);
+}
+
+.game-stage {
+    border: 4px solid var(--cyan);
+    padding: 30px;
+    margin-bottom: 40px;
+    background-color: rgba(0, 0, 255, 0.1);
+}
+
+.stage-title {
+    text-align: center;
+    color: var(--yellow);
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+}
+
+/* Stage 1: About */
+.row-layout {
+    display: flex;
+    gap: 30px;
+    align-items: stretch;
+    justify-content: space-between;
+}
+
+.pixel-portrait {
+    position: relative;
+    width: 25%;
+    aspect-ratio: 1 / 1;
+    flex-shrink: 0;
+}
+.pixel-portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Simulate 8-bit color depth */
+    filter: contrast(150%) saturate(200%);
+    image-rendering: pixelated;
+}
+.portrait-border {
+    position: absolute;
+    top: -4px; left: -4px; right: -4px; bottom: -4px;
+    border: 8px dashed var(--magenta);
+    pointer-events: none;
+}
+
+.dialogue-box {
+    flex-grow: 1;
+    border: 4px solid var(--white);
+    padding: 30px;
+    font-size: 1.1rem;
+    line-height: 2;
+    background-color: #000;
+}
+
+.dialogue-box p {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    width: 28%;
+    flex-shrink: 0;
+}
+
+.info-box {
+    border: 2px dashed var(--cyan);
+    padding: 10px;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+}
+
+.info-box:hover {
+    border-color: var(--yellow);
+    transform: scale(1.05);
+    background-color: rgba(0, 255, 255, 0.1);
+}
+
+.info-box .label {
+    font-size: 0.6rem;
+    margin-bottom: 5px;
+}
+
+.info-box .value {
+    font-size: 0.75rem;
+    color: var(--white);
+    text-align: center;
+}
+
+/* Stage 2: Health Bars */
+.health-bar-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+.hb-label {
+    width: 100px;
+    color: var(--white);
+    font-size: 1rem;
+}
+.hb-container {
+    flex-grow: 1;
+    height: 30px;
+    border: 4px solid var(--white);
+    background-color: #000;
+    margin: 0 20px;
+    padding: 2px;
+}
+.hb-fill {
+    height: 100%;
+}
+.hb-value {
+    width: 100px;
+    text-align: right;
+    color: var(--white);
+}
+
+/* Stage 3: Inventory */
+.inventory-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+.inv-slot {
+    width: 150px;
+    height: 150px;
+    border: 4px solid var(--green);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: #000;
+}
+.inv-icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+.inv-name {
+    font-size: 0.8rem;
+    color: var(--green);
+}
+
+/* Stage 4: Contact */
+.text-center { text-align: center; }
+.countdown {
+    font-size: 2.5rem;
+    color: var(--white);
+    margin-bottom: 10px;
+}
+.insert-coin-prompt {
+    font-size: 1.2rem;
+    color: var(--yellow);
+    margin-bottom: 20px;
+    margin-top: 0;
+}
+.insert-coin-prompt a { color: var(--yellow); text-decoration: none; }
+
+.action-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+.action-btn {
+    text-decoration: none;
+    color: var(--cyan);
+    border: 4px solid var(--cyan);
+    padding: 15px 20px;
+    font-size: 1rem;
+    background-color: #000;
+}
+.action-btn:hover {
+    background-color: var(--cyan);
+    color: #000;
+}
+
+.arcade-footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 50px;
+    font-size: 1rem;
+    color: var(--red);
+}
+
+/* Stage 4: Hobbies */
+.hobbies-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.hobby-card {
+    border: 4px solid var(--cyan);
+    background-color: rgba(0, 255, 255, 0.05);
+    padding: 24px 16px;
+    text-align: center;
+    cursor: default;
+    transition: transform 0.2s, background-color 0.2s, border-color 0.2s;
+    position: relative;
+    overflow: hidden;
+}
+
+.hobby-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 0px solid var(--cyan);
+    transition: all 0.3s;
+}
+
+.hobby-card:hover {
+    transform: translateY(-4px);
+    background-color: rgba(0, 255, 255, 0.12);
+    border-color: var(--yellow);
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+}
+
+.hobby-icon {
+    font-size: 2.8rem;
+    margin-bottom: 12px;
+    transition: transform 0.2s;
+}
+
+.hobby-card:hover .hobby-icon {
+    transform: scale(1.25);
+}
+
+.hobby-name {
+    font-size: 0.9rem;
+    color: var(--yellow);
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+.hobby-desc {
+    font-size: 0.6rem;
+    color: var(--cyan);
+    line-height: 1.8;
+}
+
+/* Stage 5: Movies */
+.movies-subtitle {
+    text-align: center;
+    font-size: 0.6rem;
+    color: var(--gray);
+    margin-bottom: 24px;
+    letter-spacing: 1px;
+}
+
+.movies-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.movie-card {
+    border: 4px solid var(--magenta);
+    background-color: rgba(255, 0, 255, 0.05);
+    text-align: center;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    cursor: default;
+}
+
+.movie-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--yellow);
+    box-shadow: 0 0 24px rgba(255, 0, 255, 0.35);
+}
+
+.movie-poster {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    background-color: #111;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-bottom: 4px solid var(--magenta);
+}
+
+.movie-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    image-rendering: pixelated;
+}
+
+.movie-placeholder {
+    font-size: 3.5rem;
+    z-index: 1;
+    pointer-events: none;
+    transition: transform 0.2s;
+}
+
+.movie-card:hover .movie-placeholder {
+    transform: scale(1.15);
+}
+
+.movie-title {
+    font-size: 0.65rem;
+    color: var(--white);
+    padding: 10px 8px 4px;
+    letter-spacing: 1px;
+    line-height: 1.6;
+}
+
+.movie-rating {
+    font-size: 0.9rem;
+    padding-bottom: 12px;
+}
+
+.movie-more {
+    border-color: var(--cyan);
+    background-color: rgba(0, 255, 255, 0.05);
+    animation: movieMorePulse 2s ease-in-out infinite;
+}
+
+.movie-more:hover {
+    border-color: var(--green);
+    box-shadow: 0 0 24px rgba(0, 255, 0, 0.3);
+}
+
+@keyframes movieMorePulse {
+    0%, 100% { box-shadow: 0 0 6px rgba(0, 255, 255, 0.2); }
+    50% { box-shadow: 0 0 20px rgba(0, 255, 255, 0.5); }
+}
+
+/* CRT Overlay */
+.crt-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(
+        rgba(18, 16, 16, 0) 50%,
+        rgba(0, 0, 0, 0.1) 50%
+    ), linear-gradient(
+        90deg,
+        rgba(255, 0, 0, 0.03),
+        rgba(0, 255, 0, 0.01),
+        rgba(0, 0, 255, 0.03)
+    );
+    background-size: 100% 4px, 3px 100%;
+    pointer-events: none;
+    z-index: 10000;
+    animation: crtFlicker 0.1s infinite;
+}
+
+@keyframes crtFlicker {
+    0% { opacity: 0.95; }
+    50% { opacity: 1; }
+    100% { opacity: 0.98; }
+}
+
+/* Stage Map Sidebar */
+.stage-map-sidebar {
+    position: fixed;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 9999; /* Higher z-index to stay above everything */
+}
+
+.map-track {
+    position: absolute;
+    width: 4px;
+    height: 100%;
+    background: var(--gray);
+    z-index: -1;
+    opacity: 0.3;
+}
+
+.map-nodes {
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+}
+
+.map-node {
+    width: 35px;
+    height: 35px;
+    background: #000;
+    border: 3px solid var(--gray);
+    color: var(--gray);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 0.8rem;
+    transition: 0.3s;
+    cursor: pointer;
+    box-shadow: inset 0 0 5px rgba(255,255,255,0.1);
+}
+
+.map-node:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+    transform: scale(1.1);
+    box-shadow: 0 0 15px var(--cyan);
+}
+
+.map-node.active {
+    border-color: var(--yellow);
+    color: var(--yellow);
+    box-shadow: 0 0 20px var(--yellow);
+    transform: scale(1.2);
+}
+
+.map-player-icon {
+    position: absolute;
+    right: 45px;
+    top: 0;
+    font-size: 1.8rem;
+    transition: top 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    pointer-events: none;
+    filter: drop-shadow(0 0 10px var(--cyan));
+}
+
+/* Stage 6: Achievements */
+.trophies-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.trophy-case {
+    border: 4px solid var(--yellow);
+    background: rgba(255, 255, 0, 0.05);
+    padding: 30px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.trophy-case:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px rgba(255, 255, 0, 0.3);
+}
+
+.trophy-icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+.trophy-name {
+    font-size: 0.9rem;
+    color: var(--yellow);
+    margin-bottom: 10px;
+}
+
+.trophy-desc {
+    font-size: 0.6rem;
+    color: var(--white);
+    line-height: 1.5;
+}
+
+/* Glitch Effect */
+.glitch-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: var(--magenta);
+    z-index: 9998;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.glitch-active {
+    animation: glitchAnim 0.3s steps(2) forwards;
+}
+
+@keyframes glitchAnim {
+    0% { opacity: 0; transform: translateX(0); }
+    20% { opacity: 0.3; transform: translateX(-10px) skewX(20deg); background: var(--cyan); }
+    40% { opacity: 0.5; transform: translateX(15px) skewX(-20deg); background: var(--yellow); }
+    60% { opacity: 0.3; transform: translateX(-5px); background: var(--magenta); }
+    100% { opacity: 0; transform: translateX(0); }
+}
+
+/* EXP Bar Stats */
+.player-stats-card {
+    background: rgba(0, 255, 255, 0.1);
+    border: 2px solid var(--cyan);
+    padding: 10px;
+    margin-bottom: 20px;
+}
+
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.7rem;
+    color: var(--yellow);
+    margin-bottom: 5px;
+}
+
+.exp-bar-container {
+    width: 100%;
+    height: 10px;
+    background: #000;
+    border: 1px solid var(--white);
+    padding: 1px;
+}
+
+.exp-bar-fill {
+    width: 0%;
+    height: 100%;
+    background: var(--green);
+    transition: width 0.3s ease;
+    box-shadow: 0 0 10px var(--green);
+}
+
+/* GOD MODE (Konami Unlock) */
+body.god-mode {
+    --cyan: #ff00ff;
+    --magenta: #00ffff;
+    --yellow: #00ff00;
+    --red: #ffffff;
+    filter: hue-rotate(90deg) contrast(1.2);
+}
+
+body.god-mode .game-stage {
+    animation: rainbowBorder 2s linear infinite;
+}
+
+@keyframes rainbowBorder {
+    0% { border-color: #ff0000; box-shadow: 0 0 20px #ff0000; }
+    20% { border-color: #ffff00; }
+    40% { border-color: #00ff00; }
+    60% { border-color: #00ffff; }
+    80% { border-color: #0000ff; }
+    100% { border-color: #ff00ff; }
+}
+
+/* Responsive */
+
+
+
+@media (max-width: 800px) {
+    .game-title { font-size: 2rem; }
+    .row-layout { flex-direction: column; align-items: center; }
+    .health-bar-row { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .hb-container { width: 100%; margin: 0; }
+    .hb-value { text-align: left; }
+    .stage-select ul { flex-direction: column; }
+    .row-layout, .info-grid, .hobbies-grid, .movies-grid { 
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        gap: 20px;
+    }
+    .pixel-portrait, .info-grid, .dialogue-box {
+        width: 100%;
+    }
+}
